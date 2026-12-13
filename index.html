@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive Personal Expense Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Top Header -->
+  <header class="app-header">
+    <div class="container header-content">
+      <div class="header-text">
+        <h1>Personal Expense Tracker</h1>
+        <p>Track daily spending in ₹ (INR) with instant insights</p>
+      </div>
+      <button type="button" id="clear-all-btn" class="btn btn-danger-outline">
+        Clear All
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Dashboard Content -->
+  <main class="container main-content">
+    <!-- 1. Top KPI Summary Bar (3 Cards) -->
+    <section class="kpi-section" aria-label="Expense Summary">
+      <article class="kpi-card">
+        <span class="kpi-label">Total Spent</span>
+        <strong id="kpi-total-spent" class="kpi-value">₹0</strong>
+      </article>
+
+      <article class="kpi-card">
+        <span class="kpi-label">Total Transactions</span>
+        <strong id="kpi-total-count" class="kpi-value">0</strong>
+      </article>
+
+      <article class="kpi-card">
+        <span class="kpi-label">Top Spending Category</span>
+        <strong id="kpi-top-category" class="kpi-value">None</strong>
+      </article>
+    </section>
+
+    <!-- 2. Two-Column Dashboard Layout (Form + Breakdown on Left, List on Right) -->
+    <div class="dashboard-grid">
+      <!-- Left Column: Add Expense Form & Category Breakdown -->
+      <div class="left-column">
+        <!-- Add Expense Form -->
+        <section class="card" aria-labelledby="form-heading">
+          <h2 id="form-heading" class="section-title">Add New Expense</h2>
+          <form id="expense-form" class="expense-form">
+            <div class="form-group">
+              <label for="expense-title">Expense Title</label>
+              <input
+                type="text"
+                id="expense-title"
+                name="title"
+                placeholder="e.g., Metro Ticket, Lunch"
+                required
+              />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="expense-amount">Amount (₹)</label>
+                <input
+                  type="number"
+                  id="expense-amount"
+                  name="amount"
+                  placeholder="e.g., 150"
+                  min="1"
+                  step="any"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="expense-category">Category</label>
+                <select id="expense-category" name="category" required>
+                  <option value="Food">Food</option>
+                  <option value="Travel">Travel</option>
+                  <option value="Shopping">Shopping</option>
+                  <option value="Bills">Bills</option>
+                  <option value="Education">Education</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="expense-date">Date</label>
+              <input type="date" id="expense-date" name="date" required />
+            </div>
+
+            <!-- Inline Validation Error Message -->
+            <p id="form-error" class="form-error" role="alert" aria-live="polite"></p>
+
+            <button type="submit" class="btn btn-primary btn-full">
+              + Add Expense
+            </button>
+          </form>
+        </section>
+
+        <!-- Category-Wise Spending Breakdown -->
+        <section class="card" aria-labelledby="breakdown-heading">
+          <h2 id="breakdown-heading" class="section-title">Category Breakdown</h2>
+          <div id="category-breakdown" class="breakdown-list">
+            <!-- Dynamically populated by script.js -->
+          </div>
+        </section>
+      </div>
+
+      <!-- Right Column: Search, Filter & Transaction List -->
+      <section class="card right-column" aria-labelledby="list-heading">
+        <div class="list-header">
+          <h2 id="list-heading" class="section-title">Recent Transactions</h2>
+
+          <!-- Search & Category Filter Controls -->
+          <div class="filter-controls">
+            <div class="filter-group">
+              <label for="search-input" class="sr-only">Search by title</label>
+              <input
+                type="text"
+                id="search-input"
+                placeholder="Search expenses..."
+                aria-label="Search expenses by title"
+              />
+            </div>
+
+            <div class="filter-group">
+              <label for="filter-category" class="sr-only">Filter by category</label>
+              <select id="filter-category" aria-label="Filter expenses by category">
+                <option value="All">All Categories</option>
+                <option value="Food">Food</option>
+                <option value="Travel">Travel</option>
+                <option value="Shopping">Shopping</option>
+                <option value="Bills">Bills</option>
+                <option value="Education">Education</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Expense List Container -->
+        <ul id="expense-list" class="expense-list">
+          <!-- Dynamically populated by script.js -->
+        </ul>
+
+        <!-- Empty State -->
+        <div id="empty-state" class="empty-state" hidden>
+          <p class="empty-title">No expenses found</p>
+          <p class="empty-subtitle">Add a new expense or adjust your search/filter.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="app-footer">
+    <div class="container">
+      <p>Interactive Personal Expense Tracker &bull; Built with HTML5, CSS3 &amp; Vanilla JavaScript</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
